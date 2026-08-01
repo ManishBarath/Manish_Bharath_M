@@ -10,7 +10,7 @@ function ParticleSphere() {
     const pointsRef = useRef<THREE.Points>(null);
     const count = 2000;
 
-    const positions = useMemo(() => {
+    const originalPositions = useMemo(() => {
         const pos = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
             const theta = Math.random() * Math.PI * 2;
@@ -23,17 +23,22 @@ function ParticleSphere() {
         return pos;
     }, []);
 
-    const colors = useMemo(() => {
-        const col = new Float32Array(count * 3);
+    const geometry = useMemo(() => {
+        const geo = new THREE.BufferGeometry();
+
+        const positions = originalPositions.slice();
+        const colors = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
             const t = Math.random();
-            // Blue to purple gradient
-            col[i * 3] = 0.3 + t * 0.3;     // R
-            col[i * 3 + 1] = 0.3 + t * 0.1; // G
-            col[i * 3 + 2] = 0.9 + t * 0.1; // B
+            colors[i * 3] = 0.3 + t * 0.3;
+            colors[i * 3 + 1] = 0.3 + t * 0.1;
+            colors[i * 3 + 2] = 0.9 + t * 0.1;
         }
-        return col;
-    }, []);
+
+        geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+        return geo;
+    }, [originalPositions]);
 
     useFrame(({ clock }) => {
         if (!pointsRef.current) return;
@@ -44,9 +49,9 @@ function ParticleSphere() {
         const posArr = pointsRef.current.geometry.attributes.position.array as Float32Array;
         for (let i = 0; i < count; i++) {
             const idx = i * 3;
-            const ox = positions[idx];
-            const oy = positions[idx + 1];
-            const oz = positions[idx + 2];
+            const ox = originalPositions[idx];
+            const oy = originalPositions[idx + 1];
+            const oz = originalPositions[idx + 2];
             const wave = Math.sin(t * 1.5 + ox * 2 + oy * 2) * 0.08;
             posArr[idx] = ox + ox * wave;
             posArr[idx + 1] = oy + oy * wave;
@@ -56,21 +61,7 @@ function ParticleSphere() {
     });
 
     return (
-        <points ref={pointsRef}>
-            <bufferGeometry>
-                <bufferAttribute
-                    attach="attributes-position"
-                    count={count}
-                    array={positions.slice()}
-                    itemSize={3}
-                />
-                <bufferAttribute
-                    attach="attributes-color"
-                    count={count}
-                    array={colors}
-                    itemSize={3}
-                />
-            </bufferGeometry>
+        <points ref={pointsRef} geometry={geometry}>
             <pointsMaterial
                 size={0.03}
                 vertexColors
@@ -96,11 +87,7 @@ function OrbitalRing({ radius, speed, tilt }: { radius: number; speed: number; t
     return (
         <mesh ref={ringRef} rotation={[tilt, 0, 0]}>
             <torusGeometry args={[radius, 0.005, 16, 100]} />
-            <meshBasicMaterial
-                color="#6d5bfa"
-                transparent
-                opacity={0.3}
-            />
+            <meshBasicMaterial color="#6d5bfa" transparent opacity={0.3} />
         </mesh>
     );
 }
@@ -118,11 +105,7 @@ function CoreGlow() {
     return (
         <mesh ref={meshRef}>
             <sphereGeometry args={[0.5, 32, 32]} />
-            <meshBasicMaterial
-                color="#4f7df7"
-                transparent
-                opacity={0.15}
-            />
+            <meshBasicMaterial color="#4f7df7" transparent opacity={0.15} />
         </mesh>
     );
 }
