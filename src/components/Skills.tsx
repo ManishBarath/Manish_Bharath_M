@@ -78,7 +78,7 @@ export function Skills() {
                             (b === hoveredNode && a === node.id)
                     );
 
-                const radius = isHovered ? 10 : isConnected ? 8 : 5;
+                const radius = isHovered ? 16 : isConnected ? 13 : 9;
                 const alpha = hoveredNode === null || isHovered || isConnected ? 1 : 0.3;
                 const pulse = isHovered ? 1 + Math.sin(time * 0.005) * 0.2 : 1;
 
@@ -101,10 +101,10 @@ export function Skills() {
 
                 // Label
                 if (isHovered || isConnected || hoveredNode === null) {
-                    ctx.font = `${isHovered ? "600 13px" : "400 11px"} Inter, sans-serif`;
+                    ctx.font = `${isHovered ? "600 17px" : "400 15px"} Inter, sans-serif`;
                     ctx.fillStyle = isHovered ? "#fff" : `rgba(255,255,255,${alpha * 0.7})`;
                     ctx.textAlign = "center";
-                    ctx.fillText(node.label, node.px, node.py + radius * pulse + 14);
+                    ctx.fillText(node.label, node.px, node.py + radius * pulse + 20);
                 }
             }
 
@@ -129,7 +129,7 @@ export function Skills() {
         for (const node of SKILL_NODES) {
             const dx = node.x * canvas.width - mx;
             const dy = node.y * canvas.height - my;
-            if (Math.sqrt(dx * dx + dy * dy) < 18) {
+            if (Math.sqrt(dx * dx + dy * dy) < 30) {
                 found = node.id;
                 break;
             }

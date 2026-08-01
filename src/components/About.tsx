@@ -132,7 +132,7 @@ export function About() {
                                     <p><span className="text-purple-400">const</span> <span className="text-blue-300">engineer</span> = {"{"}</p>
                                     <p className="pl-4"><span className="text-emerald-400">name</span>: <span className="text-amber-300">&quot;{PERSONAL.name}&quot;</span>,</p>
                                     <p className="pl-4"><span className="text-emerald-400">role</span>: <span className="text-amber-300">&quot;Software Engineer&quot;</span>,</p>
-                                    <p className="pl-4"><span className="text-emerald-400">passion</span>: [<span className="text-amber-300">&quot;AI&quot;</span>, <span className="text-amber-300">&quot;Systems&quot;</span>, <span className="text-amber-300">&quot;Open Source&quot;</span>],</p>
+                                    <p className="pl-4"><span className="text-emerald-400">passion</span>: [<span className="text-amber-300">&quot;AI&quot;</span>, <span className="text-amber-300">&quot;System Design&quot;</span>, <span className="text-amber-300">&quot;Competetive Programming&quot;</span>],</p>
                                     <p className="pl-4"><span className="text-emerald-400">status</span>: <span className="text-amber-300">&quot;Actively building&quot;</span>,</p>
                                     <p>{"}"}</p>
                                 </div>

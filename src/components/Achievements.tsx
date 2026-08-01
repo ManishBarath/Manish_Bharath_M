@@ -55,7 +55,7 @@ export function Achievements() {
                         animate={inView ? { opacity: 1 } : {}}
                         transition={{ delay: 0.3 }}
                         className="glass rounded-2xl p-6 relative overflow-hidden"
-                        style={{ height: "380px" }}
+                        style={{ height: "420px" }}
                     >
                         {/* SVG constellation lines */}
                         <svg className="absolute inset-0 w-full h-full pointer-events-none">
@@ -91,7 +91,7 @@ export function Achievements() {
                                     whileHover={{ scale: 1.3 }}
                                 >
                                     <div
-                                        className={`text-xl transition-all duration-300 ${isSelected ? "drop-shadow-[0_0_12px_rgba(250,204,21,0.8)]" : ""
+                                        className={`text-2xl transition-all duration-300 ${isSelected ? "drop-shadow-[0_0_12px_rgba(250,204,21,0.8)]" : ""
                                             }`}
                                         style={{
                                             filter: isSelected
@@ -101,7 +101,7 @@ export function Achievements() {
                                     >
                                         {ach.icon}
                                     </div>
-                                    <span className="text-[10px] text-white/30 group-hover:text-white/60 transition-colors whitespace-nowrap max-w-[80px] text-center leading-tight">
+                                    <span className="text-xs text-white/30 group-hover:text-white/60 transition-colors whitespace-nowrap max-w-[100px] text-center leading-tight">
                                         {ach.title}
                                     </span>
                                 </motion.button>
@@ -166,14 +166,14 @@ export function Achievements() {
                                         className="flex items-center justify-between p-3 rounded-xl bg-white/3 hover:bg-white/6 border border-white/5 hover:border-white/10 transition-all group"
                                     >
                                         <div>
-                                            <p className="text-white text-sm font-medium group-hover:text-blue-400 transition-colors">
+                                            <p className="text-white text-base font-medium group-hover:text-blue-400 transition-colors">
                                                 {cp.platform}
                                             </p>
-                                            <p className="text-white/40 text-xs">{cp.extra}</p>
+                                            <p className="text-white/40 text-sm">{cp.extra}</p>
                                         </div>
                                         <div className="text-right">
-                                            <p className="text-purple-400 font-bold text-sm">{cp.rating}</p>
-                                            <p className="text-white/40 text-xs">{cp.rank}</p>
+                                            <p className="text-purple-400 font-bold text-base">{cp.rating}</p>
+                                            <p className="text-white/40 text-sm">{cp.rank}</p>
                                         </div>
                                     </a>
                                 ))}

@@ -41,7 +41,7 @@ export const EXPERIENCE = [
         role: "Software Engineering Intern",
         location: "Bangalore, India",
         period: "May 2026 – Jul 2026",
-        logo: "/assets/microsoft-logo.png",
+        logo: "/assets/microsoft.png",
         highlights: [
             "Expanded evaluation metrics by 94% (from 17 to 33 evaluators) for EdgeCopilot using the Azure AI Foundry SDK.",
             "Built a competitive evals pipeline with visual trend analysis to benchmark against 3 flagship LLMs (ChatGPT, Gemini, M365).",
@@ -68,7 +68,7 @@ export const EXPERIENCE = [
         role: "Junior Technologist Intern",
         location: "Chennai, India (offline)",
         period: "Aug 2024 – Sep 2024",
-        logo: "/assets/gogosoon-logo.png",
+        logo: "/assets/gogosoon.png",
         highlights: [
             "Developed a bulk-email application that delivers advertisement videos to over 1,000 recipients per campaign.",
             "Automated subtitle generation for advertisement videos with Video.js and whisperX, reducing manual effort by 80%.",
@@ -197,6 +197,6 @@ export const PUBLICATIONS = [
 ];
 
 export const TECH_CHIPS = [
-    "C++", "Python", "TypeScript", "React", "Next.js", "Node.js",
+    "Agentic AI", "Agentic AI Evaluation", "C#", "C++", "Python", "TypeScript", "React", "Next.js", "Node.js",
     ".NET", "Azure", "GraphQL", "Firebase", "MongoDB", "PostgreSQL", "Supabase",
 ];

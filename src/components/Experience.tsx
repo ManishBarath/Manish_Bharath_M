@@ -69,7 +69,7 @@ export function Experience() {
                                                     } flex-row`}
                                             >
                                                 {/* Logo */}
-                                                <div className="relative w-10 h-10 rounded-xl overflow-hidden glass flex-shrink-0 p-1">
+                                                <div className="relative w-14 h-14 rounded-xl overflow-hidden glass flex-shrink-0 p-1.5">
                                                     <Image
                                                         src={exp.logo}
                                                         alt={exp.company}

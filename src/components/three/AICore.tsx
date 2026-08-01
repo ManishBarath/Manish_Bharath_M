@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { Component, useRef, useMemo, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Float } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
@@ -112,11 +112,12 @@ function CoreGlow() {
 
 export function AICore() {
     return (
-        <div className="w-full h-full min-h-[400px]">
-            <Canvas
-                camera={{ position: [0, 0, 5], fov: 50 }}
-                style={{ background: "transparent" }}
-            >
+        <CanvasErrorBoundary>
+            <div className="w-full h-full min-h-[400px]">
+                <Canvas
+                    camera={{ position: [0, 0, 5], fov: 50 }}
+                    style={{ background: "transparent" }}
+                >
                 <ambientLight intensity={0.2} />
                 <pointLight position={[5, 5, 5]} intensity={0.5} color="#4f7df7" />
                 <pointLight position={[-5, -5, 5]} intensity={0.3} color="#8b5cf6" />
@@ -149,6 +150,22 @@ export function AICore() {
                     />
                 </EffectComposer>
             </Canvas>
-        </div>
+            </div>
+        </CanvasErrorBoundary>
     );
+}
+
+class CanvasErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+    state = { hasError: false };
+
+    static getDerivedStateFromError() {
+        return { hasError: true };
+    }
+
+    render() {
+        if (this.state.hasError) {
+            return <div className="w-full h-full min-h-[400px]" />;
+        }
+        return this.props.children;
+    }
 }
