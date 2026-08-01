@@ -165,14 +165,14 @@ export function Hero() {
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.4, duration: 1 }}
-                                    className="relative z-10 h-[55vh] md:h-[65vh] lg:h-[82vh] aspect-[32/45] lg:-mt-16"
+                                    className="relative z-10 h-[50vh] md:h-[60vh] lg:h-[75vh] aspect-[32/45] lg:-mt-16"
                                     style={{ transform: "translateZ(70px)" }}
                                 >
                                     <div
-                                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%] pointer-events-none"
+                                        className="absolute left-1/2 top-[60%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] pointer-events-none"
                                     style={{
-                                        width: "122%",
-                                        height: "52%",
+                                        width: "94%",
+                                        height: "87%",
                                         background:
                                             "radial-gradient(ellipse at center 32%, rgba(139,92,246,0.55), rgba(59,130,246,0.25) 52%, transparent 74%)",
                                         filter: "blur(4px)",
