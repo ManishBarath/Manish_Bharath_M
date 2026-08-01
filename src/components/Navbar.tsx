@@ -29,14 +29,15 @@ export function Navbar() {
             initial={{ y: -80, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "py-3 glass border-b border-white/5" : "py-5"
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "glass border-b border-white/5"
+                : ""
                 }`}
         >
-            <div className="section-container flex items-center justify-between">
+            <div className="section-container flex h-16 md:h-20 items-center justify-between">
                 {/* Logo */}
                 <a
                     href="#hero"
-                    className="text-white font-bold text-lg tracking-tight"
+                    className="flex shrink-0 items-center text-lg font-bold tracking-tight"
                     style={{ fontFamily: "var(--font-heading)" }}
                 >
                     <span className="text-gradient">MB</span>
@@ -44,12 +45,12 @@ export function Navbar() {
                 </a>
 
                 {/* Desktop nav */}
-                <div className="hidden md:flex items-center gap-1">
+                <div className="hidden md:flex items-center gap-3">
                     {NAV_LINKS.map((link) => (
                         <a
                             key={link.label}
                             href={link.href}
-                            className="px-3 py-1.5 text-sm text-white/50 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200"
+                            className="inline-flex items-center px-4 py-2 text-base font-medium text-white/50 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200"
                         >
                             {link.label}
                         </a>
@@ -57,9 +58,10 @@ export function Navbar() {
                     <a
                         href={PERSONAL.resumeFile}
                         download
-                        className="ml-3 inline-flex items-center gap-2 px-4 py-2 text-sm rounded-xl text-white font-medium transition-all hover:scale-105"
+                        className="ml-4 inline-flex h-11 shrink-0 items-center gap-2.5 text-base rounded-xl text-white font-medium transition-all hover:scale-105"
                         style={{
                             background: "linear-gradient(135deg, rgba(79,125,247,0.8), rgba(139,92,246,0.8))",
+                            padding: "0 1.75rem",
                         }}
                     >
                         <FaDownload className="w-3 h-3" />
@@ -69,7 +71,7 @@ export function Navbar() {
 
                 {/* Mobile menu button */}
                 <button
-                    className="md:hidden flex flex-col gap-1.5 p-2"
+                    className="md:hidden flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 rounded-lg hover:bg-white/5"
                     onClick={() => setMenuOpen(!menuOpen)}
                     aria-label="Toggle menu"
                 >

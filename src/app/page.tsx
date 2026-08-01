@@ -34,37 +34,37 @@ export default function Home() {
           <Hero />
 
           {/* Divider */}
-          <div className="section-container">
+          <div className="section-container py-12">
             <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           </div>
 
           <About />
 
-          <div className="section-container">
+          <div className="section-container py-12">
             <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           </div>
 
           <Experience />
 
-          <div className="section-container">
+          <div className="section-container py-12">
             <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           </div>
 
           <Projects />
 
-          <div className="section-container">
+          <div className="section-container py-12">
             <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           </div>
 
           <Skills />
 
-          <div className="section-container">
+          <div className="section-container py-12">
             <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           </div>
 
           <Achievements />
 
-          <div className="section-container">
+          <div className="section-container py-12">
             <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           </div>
 

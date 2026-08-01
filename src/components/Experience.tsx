@@ -33,7 +33,7 @@ export function Experience() {
                     {/* Centre beam */}
                     <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-blue-500/40 via-purple-500/30 to-transparent" />
 
-                    <div className="space-y-10">
+                    <div className="space-y-16 lg:space-y-24">
                         {EXPERIENCE.map((exp, i) => {
                             const isLeft = i % 2 === 0;
                             const isActive = active === exp.id;
@@ -44,19 +44,19 @@ export function Experience() {
                                     initial={{ opacity: 0, y: 40 }}
                                     animate={inView ? { opacity: 1, y: 0 } : {}}
                                     transition={{ duration: 0.6, delay: i * 0.15 }}
-                                    className={`relative flex items-start gap-6 md:gap-0 ${isLeft ? "md:flex-row" : "md:flex-row-reverse"
+                                    className={`relative flex items-start gap-8 md:gap-0 ${isLeft ? "md:flex-row" : "md:flex-row-reverse"
                                         }`}
                                 >
                                     {/* Timeline node */}
-                                    <div className="absolute left-4 md:left-1/2 -translate-x-1/2 flex-shrink-0">
+                                    <div className="absolute left-4 md:left-1/2 -translate-x-1/2 flex-shrink-0 mt-8 md:mt-0">
                                         <div
-                                            className="w-4 h-4 rounded-full border-2 border-purple-500 bg-background shadow-[0_0_16px_rgba(139,92,246,0.6)]"
+                                            className="w-5 h-5 rounded-full border-2 border-purple-500 bg-background shadow-[0_0_20px_rgba(139,92,246,0.8)]"
                                         />
                                     </div>
 
                                     {/* Card */}
                                     <div
-                                        className={`ml-12 md:ml-0 w-full md:w-[calc(50%-2.5rem)] ${isLeft ? "md:pr-8 md:text-right" : "md:pl-8 md:text-left"
+                                        className={`ml-16 md:ml-0 w-full md:w-[calc(50%-3.5rem)] lg:w-[calc(50%-4.5rem)] ${isLeft ? "md:pr-8 md:text-right" : "md:pl-8 md:text-left"
                                             }`}
                                     >
                                         <motion.div

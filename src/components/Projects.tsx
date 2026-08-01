@@ -78,8 +78,7 @@ export function Projects() {
                                     )}
                                 </AnimatePresence>
 
-                                <div className={`p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center ${project.isFlagship ? "md:grid-cols-[1.3fr_1fr]" : ""
-                                    }`}>
+                                <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                                     {/* Left – Info */}
                                     <div>
                                         <div className="flex items-center gap-4 mb-4">

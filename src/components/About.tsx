@@ -45,17 +45,17 @@ export function About() {
                         transition={{ duration: 0.7, delay: 0.2 }}
                     >
                         <div className="glass rounded-2xl p-8 mb-6">
-                            <h3 className="text-xl font-semibold text-white mb-4" style={{ fontFamily: "var(--font-heading)" }}>
+                            <h3 className="text-xl font-semibold text-white mb-5" style={{ fontFamily: "var(--font-heading)" }}>
                                 The Engineer
                             </h3>
-                            <div className="space-y-4 text-white/60 text-sm leading-relaxed">
+                            <div className="space-y-5 text-white/70 text-[15px] leading-relaxed">
                                 <p>
-                                    I&apos;m <span className="text-white font-medium">{PERSONAL.name}</span>, a Final Year Computer Science student at{" "}
+                                    I&apos;m <span className="text-white font-semibold">{PERSONAL.name}</span>, a Final Year Computer Science student at{" "}
                                     <span className="text-blue-400">{EDUCATION.institution}</span> with a CGPA of{" "}
-                                    <span className="text-purple-400 font-semibold">{EDUCATION.cgpa}</span>.
+                                    <span className="text-purple-400 font-bold">{EDUCATION.cgpa}</span>.
                                 </p>
                                 <p>
-                                    Most recently, I interned at <span className="text-blue-400 font-medium">Microsoft</span> where I expanded
+                                    Most recently, I interned at <span className="text-blue-400 font-semibold">Microsoft</span> where I expanded
                                     EdgeCopilot&apos;s evaluation pipeline by 94% using the Azure AI Foundry SDK and built benchmarking
                                     systems against flagship LLMs.
                                 </p>

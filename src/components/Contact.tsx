@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import { PERSONAL, SOCIAL_LINKS, PUBLICATIONS, CERTIFICATIONS } from "@/data/resume";
 import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from "react-icons/fa";
 import { SiLeetcode, SiCodeforces, SiCodechef } from "react-icons/si";
+import { handleEmailClick } from "@/lib/utils";
 
 const CONTACT_LINKS = [
     { icon: FaGithub, label: "GitHub", href: SOCIAL_LINKS.github, color: "#6e7681" },
@@ -66,6 +67,7 @@ export function Contact() {
                                     href={link.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    onClick={link.label === "Email" ? handleEmailClick : undefined}
                                     initial={{ opacity: 0, y: 20, scale: 0.8 }}
                                     animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
                                     transition={{ delay: 0.3 + i * 0.08 }}

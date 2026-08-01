@@ -69,17 +69,20 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                         />
                     </div>
 
-                    <div className="relative w-full max-w-lg px-8">
+                    <div className="relative w-full max-w-4xl px-4 sm:px-10">
                         {/* Terminal */}
-                        <div className="glass rounded-xl p-6 mb-6">
-                            <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/5">
-                                <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                                <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                                <div className="w-3 h-3 rounded-full bg-green-500/60" />
-                                <span className="ml-2 text-xs text-white/30 font-mono">system.init</span>
+                        <div className="glass rounded-2xl p-8 sm:p-12 mb-12">
+                            <div className="flex items-center gap-2.5 mb-6 pb-5 border-b border-white/5 ">
+                                <div className="w-3.5 h-3.5 rounded-full bg-red-500/60" />
+                                <div className="w-3.5 h-3.5 rounded-full bg-yellow-500/60" />
+                                <div className="w-3.5 h-3.5 rounded-full bg-green-500/60" />
+                                <span className="ml-2 text-sm text-white/30 font-mono">system.init</span>
                             </div>
 
-                            <div className="space-y-2 font-mono text-sm min-h-[180px]">
+                            <div
+                                className="space-y-4 sm:space-y-5 font-mono text-base sm:text-xl min-h-[220px] sm:min-h-[280px] mt-2px"
+                                style={{ paddingLeft: "clamp(1.5rem, 1vw, 1.5rem)" }}
+                            >
                                 {BOOT_LINES.slice(0, visibleLines).map((line, i) => (
                                     <motion.div
                                         key={i}
@@ -88,7 +91,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                                         transition={{ duration: 0.3 }}
                                         className={
                                             i >= 4
-                                                ? "text-emerald-400 font-bold text-base"
+                                                ? "text-emerald-400 font-bold text-2xl sm:text-3xl pt-2"
                                                 : "text-white/60"
                                         }
                                     >
@@ -97,7 +100,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                                             <motion.span
                                                 animate={{ opacity: [1, 0] }}
                                                 transition={{ repeat: Infinity, duration: 0.5 }}
-                                                className="inline-block ml-1 w-2 h-4 bg-white/60 align-middle"
+                                                className="inline-block ml-1 w-2.5 h-5 sm:w-3 sm:h-6 bg-white/60 align-middle"
                                             />
                                         )}
                                     </motion.div>
@@ -106,7 +109,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                         </div>
 
                         {/* Progress Bar */}
-                        <div className="relative h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div className="relative h-2 w-full bg-white/5 rounded-full overflow-hidden">
                             <motion.div
                                 className="h-full rounded-full"
                                 style={{
@@ -116,7 +119,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                                 transition={{ duration: 0.1 }}
                             />
                         </div>
-                        <p className="text-center text-xs text-white/30 mt-3 font-mono">
+                        <p className="text-center text-base text-white/30 mt-4 font-mono">
                             {progress}%
                         </p>
                     </div>

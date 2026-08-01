@@ -115,7 +115,6 @@ export function AICore() {
         <div className="w-full h-full min-h-[400px]">
             <Canvas
                 camera={{ position: [0, 0, 5], fov: 50 }}
-                gl={{ antialias: true, alpha: true }}
                 style={{ background: "transparent" }}
             >
                 <ambientLight intensity={0.2} />
