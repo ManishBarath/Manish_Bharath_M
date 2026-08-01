@@ -2,13 +2,15 @@
 
 import { useRef, useEffect, useState, useCallback } from "react";
 import { motion, useInView } from "framer-motion";
-import { SKILL_NODES, SKILL_EDGES, SKILLS } from "@/data/resume";
+import Image from "next/image";
+import { SKILL_NODES, SKILL_EDGES, SKILLS, CERTIFICATIONS } from "@/data/resume";
 
 const GROUP_COLORS: Record<string, string> = {
     languages: "#4f7df7",
     frameworks: "#8b5cf6",
     tools: "#22d3ee",
     databases: "#ec4899",
+    core: "#f59e0b",
 };
 
 export function Skills() {
@@ -200,6 +202,66 @@ export function Skills() {
                             {group}
                         </div>
                     ))}
+                </motion.div>
+
+                {/* CS Core skills */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={inView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ delay: 0.6 }}
+                    className="flex flex-wrap justify-center gap-3 mt-8"
+                >
+                    {SKILLS.core.map((skill) => (
+                        <span
+                            key={skill}
+                            className="px-4 py-2 text-sm font-medium rounded-xl border bg-gradient-to-br from-amber-500/20 to-amber-600/10 border-amber-500/30 text-amber-300"
+                        >
+                            {skill}
+                        </span>
+                    ))}
+                </motion.div>
+
+                {/* Certifications */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={inView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ delay: 0.7 }}
+                    className="mt-12"
+                >
+                    <h3 className="text-center text-xs font-mono text-white/40 uppercase tracking-widest mb-6">
+                        Certifications
+                    </h3>
+                    <div className="max-w-3xl mx-auto space-y-4">
+                        {CERTIFICATIONS.map((cert) => (
+                            <a
+                                key={cert.name}
+                                href={cert.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="glass rounded-2xl p-6 flex items-center justify-between gap-4 hover:border-blue-500/20 transition-all group"
+                            >
+                                <div className="flex items-center gap-4">
+                                    {cert.icon.startsWith("/") ? (
+                                        <Image
+                                            src={cert.icon}
+                                            alt={cert.name}
+                                            width={44}
+                                            height={44}
+                                            className="w-11 h-11 object-contain flex-shrink-0"
+                                        />
+                                    ) : (
+                                        <span className="text-3xl flex-shrink-0">{cert.icon}</span>
+                                    )}
+                                    <p className="text-white/80 text-base group-hover:text-white transition-colors leading-snug font-medium">
+                                        {cert.name}
+                                    </p>
+                                </div>
+                                <span className="text-sm text-white/40 border border-white/10 rounded-full px-3.5 py-1.5 whitespace-nowrap">
+                                    {cert.year}
+                                </span>
+                            </a>
+                        ))}
+                    </div>
                 </motion.div>
             </div>
         </section>

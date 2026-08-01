@@ -50,21 +50,18 @@ export function About() {
                             </h3>
                             <div className="space-y-5 text-white/70 text-[15px] leading-relaxed">
                                 <p>
-                                    I&apos;m <span className="text-white font-semibold">{PERSONAL.name}</span>, a Final Year Computer Science student at{" "}
-                                    <span className="text-blue-400">{EDUCATION.institution}</span> with a CGPA of{" "}
-                                    <span className="text-purple-400 font-bold">{EDUCATION.cgpa}</span>.
+                                    I&apos;m <span className="text-white font-semibold">{PERSONAL.name}</span>, a Final Year CS student at{" "}
+                                    <span className="text-blue-400">{EDUCATION.institution}</span> (CGPA {EDUCATION.cgpa}) who can never sit
+                                    idle — I&apos;m always chasing the next thing to learn.
                                 </p>
                                 <p>
-                                    Most recently, I interned at <span className="text-blue-400 font-semibold">Microsoft</span> where I expanded
-                                    EdgeCopilot&apos;s evaluation pipeline by 94% using the Azure AI Foundry SDK and built benchmarking
-                                    systems against flagship LLMs.
+                                    I interned at <span className="text-blue-400 font-semibold">Microsoft</span>, scaling EdgeCopilot&apos;s
+                                    evaluation pipeline by 94% with the Azure AI Foundry SDK. My real obsession: building{" "}
+                                    <span className="text-purple-400 font-semibold">scalable, distributed systems</span> that stand up to real-world load.
                                 </p>
                                 <p>
-                                    I build cross-platform full-stack apps, love competitive programming (LeetCode Guardian,
-                                    Top 1.09% globally), and enjoy turning complex ideas into clean, performant software.
-                                </p>
-                                <p>
-                                    When I&apos;m not coding, I&apos;m exploring Japan 🇯🇵, mentoring juniors, or reading about AI.
+                                    Competitive programmer (LeetCode Guardian, Top 1.09%), full-stack builder, Japan explorer 🇯🇵 —
+                                    always turning complex ideas into clean, performant software.
                                 </p>
                             </div>
                         </div>

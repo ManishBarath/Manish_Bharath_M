@@ -81,7 +81,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
 
                             <div
                                 className="space-y-4 sm:space-y-5 font-mono text-base sm:text-xl min-h-[220px] sm:min-h-[280px] mt-2px"
-                                style={{ paddingLeft: "clamp(1.5rem, 1vw, 1.5rem)" }}
+                                style={{ paddingLeft: "clamp(0.25rem, 1vw, 0.5rem)" }}
                             >
                                 {BOOT_LINES.slice(0, visibleLines).map((line, i) => (
                                     <motion.div
@@ -91,7 +91,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                                         transition={{ duration: 0.3 }}
                                         className={
                                             i >= 4
-                                                ? "text-emerald-400 font-bold text-2xl sm:text-3xl pt-2"
+                                                ? "text-emerald-400 font-bold text-xl sm:text-2xl"
                                                 : "text-white/60"
                                         }
                                     >

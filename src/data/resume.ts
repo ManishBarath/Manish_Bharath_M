@@ -148,6 +148,7 @@ export const SKILL_NODES = [
     { id: "sql", label: "SQL", group: "databases", x: 0.78, y: 0.22 },
     { id: "postgres", label: "PostgreSQL", group: "databases", x: 0.85, y: 0.4 },
     { id: "mongo", label: "MongoDB", group: "databases", x: 0.82, y: 0.58 },
+    { id: "sequelize", label: "Sequelize", group: "databases", x: 0.74, y: 0.5 },
     { id: "graphql", label: "TypeGraphQL", group: "databases", x: 0.88, y: 0.75 },
 ];
 
@@ -158,17 +159,18 @@ export const SKILL_EDGES = [
     ["csharp", "dotnet"],
     ["nextjs", "supabase"], ["nextjs", "firebase"], ["nextjs", "postgres"],
     ["express", "mongo"], ["express", "postgres"], ["express", "sql"],
+    ["express", "sequelize"], ["ts", "sequelize"], ["sql", "sequelize"],
     ["firebase", "rn"], ["git", "linux"],
     ["sql", "postgres"], ["sql", "mongo"],
     ["cpp", "ts"], ["cpp", "python"],
 ];
 
 export const CERTIFICATIONS = [
-    { name: "JLPT - Japanese Language Proficiency Test (N4)", year: 2025, link: "https://drive.google.com/file/d/1VXqMmJPAOYdQwiGLgk66g96AmAKZqjvH/view?usp=drive_link" },
-    { name: "AWS Certified Cloud Practitioner", year: 2024, link: "https://cp.certmetrics.com/amazon/en/public/verify/credential/1f2e95b01dbc435ea861b43fc81cdef1" },
-    { name: "NPTEL - Database Management System", year: 2023, link: "https://drive.google.com/file/d/1k81Op8wZSxmeoWvsPTfuE1j8kkkaz7UX/view?usp=sharing" },
-    { name: "CISCO - Cyber Security Essentials", year: 2023, link: "https://drive.google.com/file/d/1S6SapoZDv8V53f2EG6wPvmteVuWxuHzM/view?usp=sharing" },
-    { name: "CISCO - Networking Essentials", year: 2023, link: "https://drive.google.com/file/d/1wCztOhn-l9YaTTJDVgL__IhZXm0GvXJp/view?usp=sharing" },
+    { name: "JLPT - Japanese Language Proficiency Test (N4)", year: 2025, icon: "🇯🇵", link: "https://drive.google.com/file/d/1VXqMmJPAOYdQwiGLgk66g96AmAKZqjvH/view?usp=drive_link" },
+    { name: "AWS Certified Cloud Practitioner", year: 2024, icon: "/assets/aws-logo.png", link: "https://cp.certmetrics.com/amazon/en/public/verify/credential/1f2e95b01dbc435ea861b43fc81cdef1" },
+    { name: "NPTEL - Database Management System", year: 2023, icon: "/assets/nptl.png", link: "https://drive.google.com/file/d/1k81Op8wZSxmeoWvsPTfuE1j8kkkaz7UX/view?usp=sharing" },
+    { name: "CISCO - Cyber Security Essentials", year: 2023, icon: "🛡️", link: "https://drive.google.com/file/d/1S6SapoZDv8V53f2EG6wPvmteVuWxuHzM/view?usp=sharing" },
+    { name: "CISCO - Networking Essentials", year: 2023, icon: "🌐", link: "https://drive.google.com/file/d/1wCztOhn-l9YaTTJDVgL__IhZXm0GvXJp/view?usp=sharing" },
 ];
 
 export const COMPETITIVE_PROGRAMMING = [
@@ -197,6 +199,10 @@ export const PUBLICATIONS = [
 ];
 
 export const TECH_CHIPS = [
-    "Agentic AI", "Agentic AI Evaluation", "C#", "C++", "Python", "TypeScript", "React", "Next.js", "Node.js",
-    ".NET", "Azure", "GraphQL", "Firebase", "MongoDB", "PostgreSQL", "Supabase",
+    "C/C++", "C#", "Python", "JavaScript", "TypeScript",
+    ".NET", "Next.js", "Express.js", "RemixJS", "React Native", "React", "Node.js",
+    "Git/GitHub", "Linux", "Firebase", "Supabase", "Azure",
+    "SQL", "PostgreSQL", "MongoDB", "Sequelize", "TypeGraphQL", "GraphQL",
+    "DSA", "OOP", "COA & OS", "Gen-AI", "System Design",
+    "Agentic AI", "Agentic AI Evaluation",
 ];

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { ACHIEVEMENTS, COMPETITIVE_PROGRAMMING, CERTIFICATIONS } from "@/data/resume";
+import { ACHIEVEMENTS, COMPETITIVE_PROGRAMMING } from "@/data/resume";
 import { FaExternalLinkAlt } from "react-icons/fa";
 
 // Constellation positions for achievement stars

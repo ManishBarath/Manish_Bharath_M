@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { PERSONAL, SOCIAL_LINKS, PUBLICATIONS, CERTIFICATIONS } from "@/data/resume";
+import { PERSONAL, SOCIAL_LINKS, PUBLICATIONS } from "@/data/resume";
 import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from "react-icons/fa";
 import { SiLeetcode, SiCodeforces, SiCodechef } from "react-icons/si";
 import { handleEmailClick } from "@/lib/utils";
