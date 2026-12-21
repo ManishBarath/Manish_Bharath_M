@@ -1,143 +1,216 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { EDUCATION, TECH_CHIPS, PERSONAL } from "@/data/resume";
+import { useState } from "react";
+import { ACHIEVEMENTS, EDUCATION } from "@/data/resume";
 
-const CHIP_COLORS = [
-    "from-blue-500/20 to-blue-600/10 border-blue-500/30 text-blue-300",
-    "from-purple-500/20 to-purple-600/10 border-purple-500/30 text-purple-300",
-    "from-cyan-500/20 to-cyan-600/10 border-cyan-500/30 text-cyan-300",
-    "from-pink-500/20 to-pink-600/10 border-pink-500/30 text-pink-300",
-    "from-emerald-500/20 to-emerald-600/10 border-emerald-500/30 text-emerald-300",
-];
+// Two original prints share a horizon, water and setting sun. The near
+// objects and distant landscape move on separate planes.
+function Coastline({ japan }: { japan: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 640 410"
+      className="coast"
+      aria-hidden="true"
+      data-japan={japan}
+    >
+      <defs>
+        <g id="coconut" fill="currentColor">
+          <path d="M-4 157 Q12 80 -3 4 Q5 8 9 36 Q19 88 12 157Z" />
+          <path d="M0 5 Q-54 -29 -72 24 Q-56 10 -44 8 L-43 3 L-41 8 Q-26 3 0 8 Q-58 7 -47 59 Q-38 41 -27 29 L-27 23 L-24 27 L0 6 Q-15 31 0 54 Q9 36 4 10 Q36 18 53 50 Q57 11 13 4 Q43 1 73 19 Q56 -20 8 -2 Q28 -26 49 -25 Q16 -40 1 -6 Q-17 -41 -48 -30 Q-22 -23 0 5" />
+        </g>
+        <g id="shrine" fill="currentColor">
+          <path d="M0 0 Q95 18 190 0 L181 14 Q95 27 9 14Z" fill="#232722" />
+          <path d="M13 15 Q95 27 177 15 L173 22 L17 22Z M10 42 H180 V50 H10Z M89 21 H101 V42 H89Z M35 20 H48 L41 176 H25Z M142 20 H155 L165 176 H149Z" />
+          <path
+            d="M26 150 H42 L41 176 H24Z M148 150 H164 L166 176 H149Z"
+            fill="#222a28"
+          />
+        </g>
+        <path
+          id="gull"
+          d="M-15 0 Q-4 0 0 6 Q3 0 15 -1"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+        />
+      </defs>
+      <rect width="640" height="410" fill="#e8e2d3" />
+      <g className="sky">
+        <circle cx="422" cy="167" r="111" fill="#fa4927" />
+        <g stroke="#f6efdd" strokeLinecap="round">
+          <path
+            d="M260 130h102 M504 98h79 M75 71h181 M96 178h75 M436 192h125"
+            strokeWidth="6"
+          />
+          <path
+            d="M317 121h74 M533 89h86 M112 60h72 M34 168h142 M451 203h138"
+            strokeWidth="2"
+          />
+        </g>
+      </g>
+      <g className="far">
+        <g className="fuji">
+          <path
+            fill="#708789"
+            d="M-40 304 Q137 232 216 119 L238 123 252 120 267 124 277 121 Q371 225 592 298Z"
+          />
+          <path
+            fill="#fff9e9"
+            d="M160 183 Q198 149 216 119 L238 123 252 120 267 124 277 121 Q309 157 359 187 L302 164 329 192 275 160 283 179 251 152 221 190 226 167 175 210 204 168Z"
+          />
+          <path
+            fill="#455d61"
+            d="M-40 272 L52 248 89 256 120 249 200 278 275 267 302 279 463 241 495 252 551 234 611 228 710 242 V310 H-40Z"
+          />
+        </g>
+        <g className="marina" fill="#7c8983">
+          <path d="M-50 230 H48 V203 H70 V192 H96 V227 H124 V212 H158 V230 H205 V254 H253 V240 H289 V260 H348 V236 H370 V226 H409 V247 H448 V209 H462 V226 H487 V244 H545 V194 H587 V227 H700 V325 H-50Z" />
+          <path
+            fill="#46564e"
+            d="M-50 256 H178 V270 H303 V250 H336 V263 H376 V275 H558 V249 H584 V261 H700 V320 H-50Z"
+          />
+        </g>
+      </g>
+      <path fill="#749093" d="M0 285H640V410H0Z" />
+      {Array.from({ length: 13 }, (_, i) => (
+        <path
+          key={i}
+          d={`M-32 ${287 + i * 10} q17 -7 34 0 ${"t34 0 ".repeat(20)}`}
+          fill="none"
+          stroke={i % 3 === 1 ? "#344847" : "#eae8da"}
+          strokeWidth={i % 3 === 1 ? 3 : 1.5}
+        />
+      ))}
+      <g className="birds" color="#292822">
+        <use href="#gull" x="337" y="79" />
+        <use href="#gull" x="367" y="60" />
+        <use href="#gull" transform="translate(315 52) scale(.65)" />
+      </g>
+      <g className="near">
+        <g className="marina">
+          <path fill="#f8f1dc" d="M174 117H212 L224 302H161Z" />
+          <path
+            fill="#d84327"
+            d="M173 124 H212 L214 150 H171Z M169 176 H216 L218 203H167Z M165 230 H220 L222 257 H163Z M161 282H223V300H160Z"
+          />
+          <path d="M197 120H212 L224 302H198Z" fill="#2a241c" opacity=".23" />
+          <path
+            fill="#252d28"
+            d="M161 112H225V121H161Z M174 108 V86 L193 75 212 86 V108 H206 V90 H180 V108Z M192 78V55H194V78Z M161 110V100H225V112H222V102H164V112Z M187 274V263H195V274Z M187 222V211H195V222Z M187 169V157H195V169Z"
+          />
+          <use
+            href="#coconut"
+            color="#243733"
+            transform="translate(70 184) rotate(-10)"
+          />
+          <use
+            href="#coconut"
+            color="#26322b"
+            transform="translate(307 235) scale(.58) rotate(9)"
+          />
+          <path
+            d="M-60 311 L80 288 122 301 189 286 335 303 397 321 318 336 161 340 -60 368Z"
+            fill="#28342c"
+          />
+          <g className="boat">
+            <path d="M450 321H545L532 332H465Z" fill="#202a26" />
+            <path
+              d="M493 316L494 245 451 316Z M498 316L498 269 536 316Z"
+              fill="#fff8e6"
+            />
+          </g>
+        </g>
+        <g className="fuji">
+          <use href="#shrine" color="#c53920" x="350" y="163" />
+          <path
+            d="M-60 267 L41 274 82 283 110 309 198 332 228 359 302 417H-60Z"
+            fill="#242d29"
+          />
+          <g fill="#26352f">
+            <path d="M-8 195 Q77 185 97 304 L85 304 Q73 210 -8 205 M27 207 Q91 156 140 178 L141 182 Q82 173 44 214" />
+            <ellipse cx="135" cy="173" rx="61" ry="14" />
+            <ellipse cx="99" cy="159" rx="47" ry="15" />
+            <ellipse cx="58" cy="140" rx="64" ry="20" />
+            <ellipse cx="8" cy="166" rx="61" ry="26" />
+            <ellipse cx="24" cy="227" rx="68" ry="18" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
+}
 
 export function About() {
-    const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: "-100px" });
-
-    return (
-        <section id="about" ref={ref} className="relative py-24">
-            <div className="section-container">
-                {/* Section header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={inView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
-                >
-                    <p className="text-xs font-mono text-purple-400 tracking-[0.3em] uppercase mb-3">
-                        Mission Briefing
-                    </p>
-                    <h2
-                        className="text-3xl md:text-5xl font-bold text-white"
-                        style={{ fontFamily: "var(--font-heading)" }}
-                    >
-                        About <span className="text-gradient">Me</span>
-                    </h2>
-                </motion.div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                    {/* Left — Bio */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -40 }}
-                        animate={inView ? { opacity: 1, x: 0 } : {}}
-                        transition={{ duration: 0.7, delay: 0.2 }}
-                    >
-                        <div className="glass rounded-2xl p-8 mb-6">
-                            <h3 className="text-xl font-semibold text-white mb-5" style={{ fontFamily: "var(--font-heading)" }}>
-                                The Engineer
-                            </h3>
-                            <div className="space-y-5 text-white/70 text-[15px] leading-relaxed">
-                                <p>
-                                    I&apos;m <span className="text-white font-semibold">{PERSONAL.name}</span>, a Final Year CS student at{" "}
-                                    <span className="text-blue-400">{EDUCATION.institution}</span> (CGPA {EDUCATION.cgpa}) who can never sit
-                                    idle — I&apos;m always chasing the next thing to learn.
-                                </p>
-                                <p>
-                                    I interned at <span className="text-blue-400 font-semibold">Microsoft</span>, scaling EdgeCopilot&apos;s
-                                    evaluation pipeline by 94% with the Azure AI Foundry SDK. My real obsession: building{" "}
-                                    <span className="text-purple-400 font-semibold">scalable, distributed systems</span> that stand up to real-world load.
-                                </p>
-                                <p>
-                                    Competitive programmer (LeetCode Guardian, Top 1.09%), full-stack builder, Japan explorer 🇯🇵 —
-                                    always turning complex ideas into clean, performant software.
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Education Timeline */}
-                        <div className="glass rounded-2xl p-8">
-                            <h3 className="text-sm font-mono text-white/40 uppercase tracking-widest mb-6">Education</h3>
-                            <div className="relative pl-6">
-                                {/* Timeline beam */}
-                                <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-blue-500/60 via-purple-500/40 to-transparent" />
-                                <div className="absolute left-[-3px] top-1 w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_12px_rgba(79,125,247,0.8)]" />
-                                <motion.div
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={inView ? { opacity: 1, x: 0 } : {}}
-                                    transition={{ delay: 0.5 }}
-                                >
-                                    <p className="text-xs text-white/30 font-mono mb-1">{EDUCATION.period}</p>
-                                    <h4 className="text-white font-semibold">{EDUCATION.institution}</h4>
-                                    <p className="text-white/50 text-sm">{EDUCATION.degree} · {EDUCATION.year}</p>
-                                    <p className="text-purple-400 text-sm font-medium mt-1">CGPA: {EDUCATION.cgpa}</p>
-                                    <div className="mt-3 flex flex-wrap gap-1.5">
-                                        {EDUCATION.coursework.map((c) => (
-                                            <span key={c} className="text-xs px-2 py-0.5 rounded-full bg-white/5 text-white/40">
-                                                {c}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </motion.div>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    {/* Right — Tech Chips */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 40 }}
-                        animate={inView ? { opacity: 1, x: 0 } : {}}
-                        transition={{ duration: 0.7, delay: 0.3 }}
-                    >
-                        <div className="glass rounded-2xl p-8">
-                            <h3 className="text-sm font-mono text-white/40 uppercase tracking-widest mb-6">Tech Arsenal</h3>
-                            <div className="flex flex-wrap gap-3">
-                                {TECH_CHIPS.map((tech, i) => (
-                                    <motion.div
-                                        key={tech}
-                                        initial={{ opacity: 0, scale: 0.8 }}
-                                        animate={inView ? { opacity: 1, scale: 1 } : {}}
-                                        transition={{ delay: 0.4 + i * 0.05 }}
-                                        whileHover={{ scale: 1.1, y: -4 }}
-                                        className={`px-4 py-2 rounded-xl border bg-gradient-to-br text-sm font-medium cursor-default transition-all duration-300 ${CHIP_COLORS[i % CHIP_COLORS.length]}`}
-                                    >
-                                        {tech}
-                                    </motion.div>
-                                ))}
-                            </div>
-
-                            {/* Code snippet */}
-                            <div className="mt-8 glass rounded-xl p-4 font-mono text-xs">
-                                <div className="flex items-center gap-2 mb-3 text-white/20">
-                                    <div className="w-2 h-2 rounded-full bg-red-500/50" />
-                                    <div className="w-2 h-2 rounded-full bg-yellow-500/50" />
-                                    <div className="w-2 h-2 rounded-full bg-green-500/50" />
-                                    <span className="ml-1">engineer.ts</span>
-                                </div>
-                                <div className="space-y-1">
-                                    <p><span className="text-purple-400">const</span> <span className="text-blue-300">engineer</span> = {"{"}</p>
-                                    <p className="pl-4"><span className="text-emerald-400">name</span>: <span className="text-amber-300">&quot;{PERSONAL.name}&quot;</span>,</p>
-                                    <p className="pl-4"><span className="text-emerald-400">role</span>: <span className="text-amber-300">&quot;Software Engineer&quot;</span>,</p>
-                                    <p className="pl-4"><span className="text-emerald-400">passion</span>: [<span className="text-amber-300">&quot;AI&quot;</span>, <span className="text-amber-300">&quot;System Design&quot;</span>, <span className="text-amber-300">&quot;Competetive Programming&quot;</span>],</p>
-                                    <p className="pl-4"><span className="text-emerald-400">status</span>: <span className="text-amber-300">&quot;Actively building&quot;</span>,</p>
-                                    <p>{"}"}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
-                </div>
-            </div>
-        </section>
-    );
+  const [japan, setJapan] = useState(false);
+  const club = ACHIEVEMENTS.find((item) => item.id === "japclub")?.link;
+  return (
+    <section className="wrap block" id="about">
+      <div className="section-heading">
+        <h2 data-scene="">About me</h2>
+        <div role="group" className="language" aria-label="About me language">
+          <button aria-pressed={!japan} onClick={() => setJapan(false)}>
+            English
+          </button>
+          <button lang="ja" aria-pressed={japan} onClick={() => setJapan(true)}>
+            日本語
+          </button>
+        </div>
+      </div>
+      <div className="bio">
+        <div
+          className="print"
+          data-scene=""
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse") return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty(
+              "--drift",
+              ((event.clientX - rect.left) / rect.width - 0.5) * 32 + "px",
+            );
+          }}
+          onPointerLeave={(event) =>
+            event.currentTarget.style.removeProperty("--drift")
+          }
+        >
+          <Coastline japan={japan} />
+        </div>
+        <div aria-live="polite">
+          <div
+            key={String(japan)}
+            className="biography"
+            lang={japan ? "ja" : "en"}
+          >
+            {japan ? (
+              <>
+                <p className="lead">
+                  チェンナイでコンピューターサイエンスを専攻しています。授業の合間に競技プログラミングや日本語の勉強をしています。
+                </p>
+                <p>
+                  後輩140人にアルゴリズムとシステム設計を教えました。日本語クラブのために、決済機能を備えたイベントサイトを作り、
+                  <a href={club}>2,500件以上の申し込み</a>を受け付けました。
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="lead">
+                  I study computer science in Chennai. Outside class, I split my
+                  time between programming contests, mentoring and learning
+                  Japanese.
+                </p>
+                <p>
+                  I’ve taught algorithms and system design to 140 juniors. For
+                  our Japanese Club, I built the event site that took payments
+                  and handled over <a href={club}>2,500 registrations</a>.
+                </p>
+              </>
+            )}
+          </div>
+          <b>{EDUCATION.institution}</b>
+          <small>
+            {EDUCATION.degree} · {EDUCATION.period} · CGPA {EDUCATION.cgpa}
+          </small>
+        </div>
+      </div>
+    </section>
+  );
 }
