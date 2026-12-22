@@ -302,30 +302,96 @@ button:active,
     transform: scaleY(1.25);
   }
 }
+.splash {
+  display: none;
+}
+@keyframes uncover {
+  from {
+    visibility: visible;
+    transform: translateY(0);
+  }
+  to {
+    visibility: visible;
+    transform: translateY(-106%);
+  }
+}
+@keyframes land-period {
+  0% {
+    translate: -1.6em -0.8em;
+  }
+  45% {
+    translate: -0.75em -1.05em;
+  }
+  75% {
+    translate: 0 0;
+  }
+  87% {
+    translate: 0 -0.14em;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 5vh var(--red);
+    visibility: hidden;
+    animation: uncover 0.55s cubic-bezier(0.76, 0, 0.24, 1) 1.2s backwards;
+  }
+  main:has(:target, :focus-visible) .splash {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .splash .brand {
+    font-size: min(32vw, 24vh, 11rem);
+    letter-spacing: -0.055em;
+  }
+  .splash b,
+  .splash span {
+    display: inline-block;
+    font-weight: inherit;
+  }
+  .splash b {
+    animation: lift 0.6s var(--ease) backwards;
+  }
+  .splash b + b {
+    animation-delay: 0.16s;
+  }
+  .splash span {
+    animation: land-period 0.85s ease-in-out;
+  }
+  main:not(:has(:target, :focus-visible)) .opening {
+    --reveal: 1.42s;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .name-line > span {
-    animation: mask-name 0.85s var(--ease) backwards;
+    animation: mask-name 0.85s var(--ease) var(--reveal, 0s) backwards;
   }
   .name-line:nth-child(2) > span {
-    animation-delay: 95ms;
+    animation-delay: calc(var(--reveal, 0s) + 95ms);
   }
   .role i {
     transform-origin: left;
-    animation: stretch 0.7s var(--ease);
+    animation: stretch 0.7s var(--ease) var(--reveal, 0s) backwards;
   }
   .intro p,
   .actions,
   .opening .base {
-    animation: lift 0.75s var(--ease) 0.16s backwards;
+    animation: lift 0.75s var(--ease) calc(var(--reveal, 0s) + 0.16s) backwards;
   }
   .actions {
-    animation-delay: 0.23s;
+    animation-delay: calc(var(--reveal, 0s) + 0.23s);
   }
   .opening .base {
-    animation-delay: 0.3s;
+    animation-delay: calc(var(--reveal, 0s) + 0.3s);
   }
   .portrait {
-    animation: lift 0.75s var(--ease);
+    animation: lift 0.75s var(--ease) var(--reveal, 0s) backwards;
   }
   .down-link i {
     animation: oscillate 0.9s ease-in-out 3;

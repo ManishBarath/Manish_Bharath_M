@@ -201,6 +201,13 @@ function Work() {
 export default function Home() {
   return (
     <main>
+      <div className="splash" aria-hidden="true">
+        <div className="brand">
+          <b>M</b>
+          <b>B</b>
+          <span>.</span>
+        </div>
+      </div>
       <PageMotion />
       <Opening />
       <Work />
