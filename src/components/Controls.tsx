@@ -13,7 +13,7 @@ import {
   MapPin,
 } from "lucide-react";
 
-const links = ["Home", "Work", "Experience", "About"];
+const links = ["Home", "Work", "Experience", "Skills", "About"];
 
 export function Navigation() {
   const [opened, setOpened] = useState(false);

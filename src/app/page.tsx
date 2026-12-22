@@ -3,6 +3,7 @@ import { Contact } from "@/components/Contact";
 import { Credentials, Research } from "@/components/Library";
 import { Impact } from "@/components/Impact";
 import { PageMotion, ProjectDeck } from "@/components/PageMotion";
+import { Skills } from "@/components/Skills";
 import { SortingLab } from "@/components/SortingLab";
 import { InterviewExample, HeadlineExample } from "@/components/Examples";
 import { ArrowDown, ArrowUpRight, Download, Plus } from "lucide-react";
@@ -224,6 +225,7 @@ export default function Home() {
           </details>
         ))}
       </section>
+      <Skills />
       <About />
       <section id="coding" className="dark">
         <div className="wrap block">

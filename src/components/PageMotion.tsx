@@ -7,6 +7,7 @@ const chapters = [
   ["home", "Home"],
   ["work", "Selected work"],
   ["experience", "Experience"],
+  ["skills", "Skills"],
   ["about", "About me"],
   ["coding", "Competitive coding"],
   ["research", "Research"],

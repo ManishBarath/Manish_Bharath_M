@@ -82,7 +82,7 @@ export const PROJECTS = [
     name: "Kitrex",
     isFlagship: true,
     tech: [
-      "Express",
+      "Express.js",
       "Next.js",
       "React Native",
       "Firebase",
@@ -138,7 +138,7 @@ export const SKILLS = {
   tools: ["Git/GitHub", "Postman", "Linux", "Firebase", "Supabase"],
   databases: ["SQL", "PostgreSQL", "MongoDB", "Sequelize", "TypeGraphQL"],
   core: ["DSA", "OOP", "COA & OS", "Gen-AI", "System Design"],
-};
+} as const;
 
 export const SKILL_NODES = [
   // Languages
@@ -154,7 +154,7 @@ export const SKILL_NODES = [
   { id: "remix", label: "RemixJS", group: "frameworks", x: 0.45, y: 0.72 },
   { id: "rn", label: "React Native", group: "frameworks", x: 0.32, y: 0.82 },
   // Tools
-  { id: "git", label: "Git", group: "tools", x: 0.58, y: 0.15 },
+  { id: "git", label: "Git/GitHub", group: "tools", x: 0.58, y: 0.15 },
   { id: "linux", label: "Linux", group: "tools", x: 0.65, y: 0.32 },
   { id: "firebase", label: "Firebase", group: "tools", x: 0.6, y: 0.5 },
   { id: "supabase", label: "Supabase", group: "tools", x: 0.55, y: 0.68 },
@@ -165,7 +165,13 @@ export const SKILL_NODES = [
   { id: "mongo", label: "MongoDB", group: "databases", x: 0.82, y: 0.58 },
   { id: "sequelize", label: "Sequelize", group: "databases", x: 0.74, y: 0.5 },
   { id: "graphql", label: "TypeGraphQL", group: "databases", x: 0.88, y: 0.75 },
-];
+  // Core CS
+  { id: "dsa", label: "DSA", group: "core" },
+  { id: "oop", label: "OOP", group: "core" },
+  { id: "os", label: "COA & OS", group: "core" },
+  { id: "ai", label: "Gen-AI", group: "core" },
+  { id: "design", label: "System Design", group: "core" },
+] as const;
 
 export const SKILL_EDGES = [
   ["ts", "nextjs"],
@@ -193,6 +199,30 @@ export const SKILL_EDGES = [
   ["sql", "mongo"],
   ["cpp", "ts"],
   ["cpp", "python"],
+  ["cpp", "dsa"],
+  ["cpp", "oop"],
+  ["cpp", "os"],
+  ["csharp", "oop"],
+  ["csharp", "sql"],
+  ["dotnet", "sql"],
+  ["dotnet", "oop"],
+  ["python", "ai"],
+  ["python", "dsa"],
+  ["linux", "os"],
+  ["linux", "python"],
+  ["git", "js"],
+  ["git", "ts"],
+  ["postman", "express"],
+  ["postman", "graphql"],
+  ["graphql", "ts"],
+  ["graphql", "postgres"],
+  ["remix", "js"],
+  ["remix", "postgres"],
+  ["supabase", "postgres"],
+  ["design", "sql"],
+  ["design", "dsa"],
+  ["design", "ai"],
+  ["design", "os"],
 ];
 
 export const CERTIFICATIONS = [
