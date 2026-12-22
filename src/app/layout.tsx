@@ -16,17 +16,18 @@ export const metadata: Metadata = {
     "Full Stack Developer",
   ],
   openGraph: {
+    siteName: "Manish Bharath",
     title: "Manish Bharath | Software Engineer",
     description: "Explore Manish Bharath's software engineering work and projects.",
     url: "/",
     type: "website",
-    images: [{ url: "/social-preview-v3.png", width: 1200, height: 630, alt: "Manish Bharath, Software Engineer" }],
+    images: [{ url: "/social-preview-v4.png", width: 1200, height: 630, alt: "Manish Bharath, Software Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Manish Bharath | Software Engineer",
     description: "Explore Manish Bharath's software engineering work and projects.",
-    images: ["/social-preview-v3.png"],
+    images: ["/social-preview-v4.png"],
   },
 };
 
