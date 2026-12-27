@@ -4,7 +4,7 @@ export const PERSONAL = {
   title: "Software Engineer",
   subtitle: "Building the future with code, one commit at a time.",
   location: "Chennai, Tamil Nadu",
-  email: "manishbarath17@gmail.com",
+  email: "barath04.11.05@gmail.com",
   phone: "+91 936 306 4194",
   resumeFile: "/assets/Manish_Bharath.pdf",
 };
@@ -15,7 +15,7 @@ export const SOCIAL_LINKS = {
   leetcode: "https://leetcode.com/u/barath04/",
   codeforces: "https://codeforces.com/profile/manishbarath",
   codechef: "https://www.codechef.com/users/barath17",
-  email: "mailto:manishbarath17@gmail.com",
+  email: "mailto:barath04.11.05@gmail.com",
 };
 
 export const EDUCATION = {
