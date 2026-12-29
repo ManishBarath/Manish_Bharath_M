@@ -195,7 +195,7 @@ export function Skills() {
               {related.map((n) => n.label).join(", ")}.
             </span>
             {projects.map(({ id, name }) => (
-              <a key={id} href={id === "fsa" ? "#finance" : `#${id}`}>
+              <a key={id} href={`#${id}`}>
                 {name} <ArrowUpRight size={16} />
               </a>
             ))}

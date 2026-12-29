@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Credentials, Research } from "@/components/Library";
@@ -5,7 +6,7 @@ import { Impact } from "@/components/Impact";
 import { PageMotion, ProjectDeck } from "@/components/PageMotion";
 import { Skills } from "@/components/Skills";
 import { SortingLab } from "@/components/SortingLab";
-import { InterviewExample, HeadlineExample } from "@/components/Examples";
+import { InterviewExample } from "@/components/Examples";
 import { ArrowDown, ArrowUpRight, Download, Plus } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
@@ -99,7 +100,7 @@ function Opening() {
 }
 
 function Work() {
-  const [kitrex, prep, finance] = PROJECTS;
+  const [kitrex, lamp, prep] = PROJECTS;
   return (
     <section id="work" className="dark">
       <div className="wrap block">
@@ -107,8 +108,8 @@ function Work() {
           <h2 data-scene="">Selected work</h2>
           <nav className="project-links" aria-label="Projects">
             <a href="#kitrex">Kitrex</a>
+            <a href="#applylamp">ApplyLamp</a>
             <a href="#prep2pro">Prep2Pro</a>
-            <a href="#finance">Sentiment analysis</a>
           </nav>
         </div>
         <ProjectDeck>
@@ -151,9 +152,38 @@ function Work() {
               </div>
             </div>
           </article>
-          <article id="prep2pro" data-scene="">
+          <article id="applylamp" data-scene="">
             <div className="project-card">
               <div className="project-body reverse">
+                <Image
+                  className="shot"
+                  src="/assets/applylamp.png"
+                  alt="ApplyLamp dashboard showing sent applications as lanterns, with fictional data"
+                  width={1280}
+                  height={800}
+                  sizes="(max-width: 740px) 100vw, 50vw"
+                />
+                <div>
+                  <h3>{lamp.name}</h3>
+                  <p>
+                    ApplyLamp looks for openings while I’m away, writes a resume
+                    and letter for the ones that fit, and fills in the forms.
+                  </p>
+                  <p>
+                    It sends nothing until sending is turned on, and it asks me
+                    anything it can’t answer from my own facts.
+                  </p>
+                  <small>{lamp.tech.join(" · ")}</small>
+                  <a className="under" href={lamp.github}>
+                    View on GitHub <ArrowUpRight />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article id="prep2pro" data-scene="">
+            <div className="project-card">
+              <div className="project-body">
                 <InterviewExample />
                 <div>
                   <h3>{prep.name}</h3>
@@ -167,26 +197,6 @@ function Work() {
                   <small>{prep.tech.join(" · ")}</small>
                   <a className="under" href={prep.github}>
                     View on GitHub <ArrowUpRight />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article id="finance" data-scene="">
-            <div className="project-card">
-              <div className="project-body">
-                <HeadlineExample />
-                <div>
-                  <h3>{finance.name}</h3>
-                  <p>
-                    A single verb can change how investors read a headline. I
-                    used FinBERT to classify 3,000 stock market headlines,
-                    processing 100 at a time to limit memory use.
-                  </p>
-                  <p>Change the verb to compare three example labels.</p>
-                  <small>{finance.tech.join(" · ")}</small>
-                  <a className="under" href="#research">
-                    Read about the research <ArrowDown />
                   </a>
                 </div>
               </div>

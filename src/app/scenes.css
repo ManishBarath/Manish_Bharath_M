@@ -35,7 +35,7 @@
 #prep2pro .project-card {
   background: #262930;
 }
-#finance .project-card {
+#applylamp .project-card {
   background: #302c27;
 }
 .project-body {
@@ -83,24 +83,11 @@ article:not(.in-view) .waveform i {
 .example .follow {
   min-height: 6em;
 }
-.news .result {
-  border-top: 0;
-  margin-top: 0;
-  align-items: center;
-}
-.sentiment-scale {
-  margin-top: 26px;
-  height: 4px;
-  background: #14140e25;
-}
-.sentiment-scale i {
-  display: block;
-  width: 33.333%;
-  height: 100%;
-  background: var(--tone);
-  transition:
-    background 0.3s,
-    transform 0.6s var(--ease);
+.shot {
+  width: 100%;
+  height: auto;
+  align-self: center;
+  border-radius: 4px;
 }
 @media (max-width: 900px) {
   .project-card {

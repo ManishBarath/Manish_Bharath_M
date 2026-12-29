@@ -99,6 +99,18 @@ export const PROJECTS = [
     ],
   },
   {
+    id: "applylamp",
+    name: "ApplyLamp",
+    isFlagship: false,
+    tech: ["Python", "Playwright", "React", "Gemini", "Docker"],
+    github: "https://github.com/ManishBarath/ApplyLamp",
+    highlights: [
+      "Built an open-source agent that finds fitting openings, tailors resumes and letters, and fills forms.",
+      "Kept sending, daily limits, duplicate and fact checks in plain code, so the model never holds the submit button.",
+      "Its AI planner chose correctly on 47 to 49 of 50 openings in a self-built benchmark.",
+    ],
+  },
+  {
     id: "prep2pro",
     name: "Prep2Pro",
     isFlagship: false,
@@ -115,19 +127,6 @@ export const PROJECTS = [
       "Co-built a full-stack AI-powered interview prep platform with session-aware, realistic simulations.",
       "Integrated real-time WebSocket interactions and an adaptive follow-up loop, improving conversational coherence by 70%.",
       "Fine-tuned a custom BERT model with RAG, boosting question relevance and contextual accuracy by 90%.",
-    ],
-  },
-  {
-    id: "fsa",
-    name: "Financial Sentiment Analysis",
-    isFlagship: false,
-    tech: ["Python", "Transformers", "Pandas", "Torch", "Weights & Biases"],
-    github:
-      "https://github.com/ManishBarath/Core-Course-Project-Financial-Sentimental-Analysis",
-    highlights: [
-      "Processed 3,000 stock-market headlines with FinBERT to classify financial sentiment as positive, negative, or neutral.",
-      "Optimized batch inference by processing headlines in chunks of 100, improving throughput and reducing memory overhead.",
-      "Tracked experiments in Weights & Biases with real-time logging, monitoring, and visualization of key model metrics.",
     ],
   },
 ];

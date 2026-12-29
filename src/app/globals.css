@@ -707,23 +707,8 @@ body:has(dialog[open]) {
   min-height: 5.3em;
   align-items: flex-start;
 }
-.news {
-  background: #eeeae1;
-}
-.news h4 {
-  font:
-    500 clamp(30px, 3vw, 56px)/1.07 Georgia,
-    serif;
-}
-.news em,
-.result b {
-  color: var(--tone);
-}
-.result {
-  justify-content: space-between;
-}
 @media (min-width: 741px) {
-  .reverse .example {
+  .reverse .shot {
     grid-column: 2;
     grid-row: 1;
   }
